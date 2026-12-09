@@ -31,6 +31,33 @@ def get(path):
 def norm(s):
     return re.sub(r'[^a-z0-9]+',' ',unicodedata.normalize('NFKD',str(s or '')).encode('ascii','ignore').decode().lower()).strip()
 def val(x): return ', '.join(map(str,x)) if isinstance(x,list) else str(x or '')
+def cast_names(value):
+    # Accept actor objects, names, or legacy Python/JSON representations.
+    import ast
+    if isinstance(value,str):
+        value=value.strip()
+        if value.startswith(('{','[')):
+            try:
+                value=ast.literal_eval(value)
+            except (ValueError,SyntaxError):
+                try: value=json.loads(value)
+                except (ValueError,TypeError): return ''
+    if isinstance(value,dict): value=[value]
+    if isinstance(value,(list,tuple)):
+        names=[]
+        for actor in value:
+            name=actor.get('name','') if isinstance(actor,dict) else actor
+            if isinstance(name,str):
+                name=name.strip()
+                if name and not unsafe_cast(name) and name not in names: names.append(name)
+        return ', '.join(names[:5])
+    if isinstance(value,str) and not unsafe_cast(value):
+        return ', '.join(part.strip() for part in value.split(',')[:5] if part.strip())
+    return ''
+def unsafe_cast(value):
+    return bool(re.search(r'[{}\[\]]|https?://|["\x27](?:id|name|photo)["\x27]\s*:',str(value or ''),re.I))
+def unsafe_item(item):
+    return unsafe_cast(item.get('cast')) or unsafe_cast(item.get('director')) or bool(re.search(r'["\x27](?:id|name|photo)["\x27]\s*:|image\.tmdb\.org',item.get('caption',''),re.I))
 def key(item): return norm(item['title'])+'|'+val(item['year'])
 def image_url(s):
     s=val(s).strip()
@@ -44,7 +71,7 @@ def convert(x,cat):
     if not title or not image or not raw or x.get('published') is False: return None
     if cat=='peliculas' and (x.get('channel') or not x.get('url')): return None
     if cat=='infantil' and x.get('reference'): return None
-    return {'id':cat+'-'+hashlib.sha256(raw.encode()).hexdigest()[:20],'source_id':raw,'category':cat,'title':title,'year':val(x.get('year')),'director':val(x.get('director')),'cast':val(x.get('castNames') or x.get('cast')),'genre':val(x.get('genre') or x.get('category')),'publisher':val(x.get('publisher') or x.get('country')),'image':image}
+    return {'id':cat+'-'+hashlib.sha256(raw.encode()).hexdigest()[:20],'source_id':raw,'category':cat,'title':title,'year':val(x.get('year')),'director':cast_names(x.get('director')),'cast':cast_names(x.get('castNames') or x.get('cast')),'genre':val(x.get('genre') or x.get('category')),'publisher':val(x.get('publisher') or x.get('country')),'image':image}
 
 def catalog():
     rows=[];errors=[]
@@ -165,7 +192,7 @@ def caption(item):
     first=item['title']+(' ('+item['year']+')' if item['year'] else '')
     parts=[first]
     if item['director']:parts.append('Dirección: '+item['director'])
-    if item['cast']:parts.append('Con '+item['cast'])
+    if item['cast']:parts.append('Reparto: '+item['cast'])
     parts.append('Podés '+('escucharlo' if item['category']=='musica' else 'verlo')+' en CineMATE.')
     return '\n\n'.join(parts)[:2100]
 
@@ -174,6 +201,19 @@ def prepare(st,initial=False):
     st['errors']=errors;st['last_sync']=now();active={x['id'] for x in rows}
     for i in st['items'].values():i['available']=i['id'] in active
     logo=fetch_image(SITE+'/mate-transparent-hd.webp')
+    by_id={x['id']:x for x in rows}
+    for item in st['items'].values():
+        if item['status']!='pending' or not unsafe_item(item):continue
+        fresh=by_id.get(item['id'])
+        if not fresh:continue
+        repaired={**item,**fresh}
+        repaired['caption']=caption(repaired)
+        if unsafe_item(repaired):continue
+        try:plate(repaired,logo)
+        except Exception as e:
+            st['errors'].append(item['title']+': reparación '+type(e).__name__);continue
+        item.update(repaired)
+        save(st)
     existing=set(key(x) for x in st['items'].values())
     for cat,quota in CFG['initial'].items():
         count=sum(x['category']==cat and x['status']=='pending' and x.get('available') for x in st['items'].values())
