@@ -138,6 +138,7 @@
   "series-765e65926e6aec8356a8": {
     "status": "attempting",
     "original_media_id": "18396371032229340",
-    "started_at": "2026-12-09T20:31:31.459138-03:00"
+    "started_at": "2026-12-09T20:31:31.459138-03:00",
+    "container_id": "17943460287143082"
   }
 }
