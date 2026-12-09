@@ -522,7 +522,8 @@
       "prepared_at": "2026-12-09T17:03:58.862955-03:00",
       "caption": "Disputas\n\nPodés verlo en CineMATE.",
       "attempted_at": "2026-12-09T19:58:00.251114-03:00",
-      "slot": "launch"
+      "slot": "launch",
+      "container_id": "17943449826143082"
     },
     "series-f63753dbe7ffa8b6941a": {
       "id": "series-f63753dbe7ffa8b6941a",
