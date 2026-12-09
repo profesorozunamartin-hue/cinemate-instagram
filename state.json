@@ -798,13 +798,15 @@
       "genre": "Canciones",
       "publisher": "El Reino Infantil",
       "image": "https://i.ytimg.com/vi/4YEPwYbvfes/hqdefault.jpg",
-      "status": "publishing",
+      "status": "published",
       "available": true,
       "prepared_at": "2026-12-09T17:04:24.470287-03:00",
       "caption": "Bichikids\n\nPodés verlo en CineMATE.",
       "attempted_at": "2026-12-09T19:56:51.330457-03:00",
       "slot": "launch",
-      "container_id": "17943449004143082"
+      "container_id": "17943449004143082",
+      "media_id": "18103860350408140",
+      "published_at": "2026-12-09T19:57:05.146705-03:00"
     },
     "infantil-e214640dbbcb43bbfcd1": {
       "id": "infantil-e214640dbbcb43bbfcd1",
