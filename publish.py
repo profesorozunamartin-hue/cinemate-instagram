@@ -47,6 +47,10 @@ def run():
     recent={x.get('genre') for x in published[:3]}
     candidates.sort(key=lambda x:(x['category']!=cat,x.get('genre') in recent,x.get('prepared_at',''),x['id']))
     item=candidates[0]
+    publish_one(st,item,slot)
+
+
+def publish_one(st,item,slot):
     base=os.environ['PUBLIC_BASE_URL'].rstrip('/')
     if urlparse(base).scheme!='https' or not urlparse(base).netloc:raise RuntimeError('PUBLIC_BASE_URL debe ser HTTPS')
     image=base+'/placas/'+item['id']+'.jpg'
@@ -57,6 +61,9 @@ def run():
     if not ig.isdigit():raise RuntimeError('IG_USER_ID inválido')
     # Validate configuration before marking the item as an attempted publication.
     if not os.environ.get('IG_ACCESS_TOKEN') or not os.environ.get('IG_GRAPH_VERSION') or not os.environ.get('IG_GRAPH_HOST'):raise RuntimeError('Faltan credenciales o configuración de Meta')
+    identity=graph('GET',ig,fields='id,username')
+    if str(identity.get('username','')).lower()!='cinemate.ig' or str(identity.get('id'))!=ig:
+        raise RuntimeError('El token no corresponde a @cinemate.ig')
     item.update(status='publishing',attempted_at=now(),slot=slot)
     checkpoint(st,'Register Instagram publication attempt before contacting Meta')
     try:
@@ -78,4 +85,48 @@ def run():
         print('Revisar la emisión en Meta antes de reintentar:',type(e).__name__)
         raise RuntimeError('Publicación no confirmada; requiere conciliación') from None
 
-if __name__=='__main__':run()
+LAUNCH_IDS = [
+    'peliculas-9f0bd657ea4661da34ae', # Casablanca
+    'peliculas-1f98d4804921604db448', # A la hora señalada
+    'series-0fc163e70e5fa522a13a', # Gasoleros
+    'peliculas-93b097271ee0e127f82a', # El bueno, el feo y el malo
+    'tv-fdf52f42f342129298f8', # Luzu TV
+    'peliculas-a16ea6590672b40ec8bc', # La dama de Shanghái
+    'documentales-669159706dde1861b28d', # Tierra del Fuego
+    'infantil-8102809fa3bc047f54a6', # Zamba
+    'peliculas-fbabd540f3e2ba39061f', # Río Bravo
+    'musica-b42a1fc5cbcb657d25d9', # Indio Solari
+]
+
+def launch():
+    if os.environ.get('LAUNCH_CONFIRM')!='PUBLICAR':
+        raise RuntimeError('Confirmación de lanzamiento requerida')
+    st=load()
+    if any(x['status']=='publishing' for x in st['items'].values()):
+        raise RuntimeError('Hay una publicación sin conciliar')
+    if any(i not in st['items'] for i in LAUNCH_IDS):
+        raise RuntimeError('Faltan placas del lanzamiento')
+    live,errors=catalog()
+    live_ids={x['id'] for x in live}
+    items=[st['items'][i] for i in LAUNCH_IDS]
+    history={key(x) for x in st['items'].values() if x['status']=='published'}
+    todo=[x for x in items if x['status']=='pending' and key(x) not in history]
+    if any(x['id'] not in live_ids for x in todo):
+        raise RuntimeError('Algún contenido del lanzamiento ya no está en el catálogo')
+    # Verify all public images before attempting the first upload.
+    base=os.environ['PUBLIC_BASE_URL'].rstrip('/')
+    for x in todo:
+        r=S.get(base+'/placas/'+x['id']+'.jpg',timeout=30)
+        if not r.ok or 'image/jpeg' not in r.headers.get('Content-Type','') or r.content!=(OUT/'placas'/(x['id']+'.jpg')).read_bytes():
+            raise RuntimeError('Placa pública inaccesible o distinta: '+x['title'])
+    for n,x in enumerate(todo):
+        if key(x) in history:continue
+        publish_one(st,x,'launch')
+        history.add(key(x))
+        if n<len(todo)-1:time.sleep(20)
+    print('Lanzamiento: %s de %s publicaciones confirmadas.' % (sum(x['status']=='published' for x in items),len(items)))
+
+if __name__=='__main__':
+    if os.environ.get('LAUNCH_CONFIRM'):launch()
+    else:run()
+
