@@ -136,9 +136,11 @@
     "published_at": "2026-12-09T20:31:10.155077-03:00"
   },
   "series-765e65926e6aec8356a8": {
-    "status": "attempting",
+    "status": "published",
     "original_media_id": "18396371032229340",
     "started_at": "2026-12-09T20:31:31.459138-03:00",
-    "container_id": "17943460287143082"
+    "container_id": "17943460287143082",
+    "media_id": "17996727116852811",
+    "published_at": "2026-12-09T20:31:43.116961-03:00"
   }
 }
