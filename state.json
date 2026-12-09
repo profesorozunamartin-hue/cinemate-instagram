@@ -285,13 +285,15 @@
       "genre": "Drama",
       "publisher": "",
       "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZCxXtUDXpHGWSWbAgvZ0JV9eCSEaqGBuYUKUKBmnoxw&s=10",
-      "status": "publishing",
+      "status": "published",
       "available": true,
       "prepared_at": "2026-12-09T17:03:39.328123-03:00",
       "caption": "La gata sobre el tejado de zinc caliente (1958)\n\nDirección: Richard Brooks\n\nPodés verlo en CineMATE.",
       "attempted_at": "2026-12-09T19:55:09.080009-03:00",
       "slot": "launch",
-      "container_id": "17943448284143082"
+      "container_id": "17943448284143082",
+      "media_id": "18163205854526273",
+      "published_at": "2026-12-09T19:55:21.998991-03:00"
     },
     "peliculas-a2c31cb31b0b8f28cac8": {
       "id": "peliculas-a2c31cb31b0b8f28cac8",
