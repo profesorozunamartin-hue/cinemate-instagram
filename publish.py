@@ -5,7 +5,7 @@ import subprocess
 import time
 from datetime import datetime
 from urllib.parse import urlparse
-from prepare import CFG, ROOT, OUT, TZ, S, catalog, load, save, now, panel, key
+from prepare import CFG, ROOT, OUT, TZ, S, catalog, load, save, now, panel, key, unsafe_item
 
 def git(*args):
     subprocess.run(['git',*args],cwd=ROOT,check=True)
@@ -49,7 +49,7 @@ def run():
     sent=0
     for n in range(remaining):
         history={key(x) for x in items if x['status']=='published'}
-        candidates=[x for x in items if x['status']=='pending' and x['id'] in live_ids and key(x) not in history and (CFG['approved_all'] or x['id'] in CFG['approved_ids'])]
+        candidates=[x for x in items if x['status']=='pending' and not unsafe_item(x) and x['id'] in live_ids and key(x) not in history and (CFG['approved_all'] or x['id'] in CFG['approved_ids'])]
         if not candidates:print('No hay más placas aprobadas y disponibles');break
         published=sorted([x for x in items if x['status']=='published'],key=lambda x:x.get('published_at',''),reverse=True)
         recent={x.get('genre') for x in published[:3]}
@@ -62,6 +62,7 @@ def run():
 
 
 def publish_one(st,item,slot):
+    if unsafe_item(item):raise RuntimeError('Texto editorial inválido: se requiere regenerar la placa')
     base=os.environ['PUBLIC_BASE_URL'].rstrip('/')
     if urlparse(base).scheme!='https' or not urlparse(base).netloc:raise RuntimeError('PUBLIC_BASE_URL debe ser HTTPS')
     image=base+'/placas/'+item['id']+'.jpg'
@@ -125,7 +126,7 @@ def launch():
     live_ids={x['id'] for x in live}
     items=[st['items'][i] for i in batch_ids]
     history={key(x) for x in st['items'].values() if x['status']=='published'}
-    todo=[x for x in items if x['status']=='pending' and key(x) not in history]
+    todo=[x for x in items if x['status']=='pending' and not unsafe_item(x) and key(x) not in history]
     if any(x['id'] not in live_ids for x in todo):
         raise RuntimeError('Algún contenido del lanzamiento ya no está en el catálogo')
     # Verify all public images before attempting the first upload.
