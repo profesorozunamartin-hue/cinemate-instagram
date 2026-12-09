@@ -76,6 +76,7 @@ def publish_one(st,item,slot):
     identity=graph('GET',ig,fields='id,username')
     if str(identity.get('username','')).lower()!='cinemate.ig' or str(identity.get('id'))!=ig:
         raise RuntimeError('El token no corresponde a @cinemate.ig')
+    item['caption']='¿Ya la viste? Contanos qué te pareció. Y, si todavía no la viste, ¿cuándo la pensás ver?'
     item.update(status='publishing',attempted_at=now(),slot=slot)
     checkpoint(st,'Register Instagram publication attempt before contacting Meta')
     try:
