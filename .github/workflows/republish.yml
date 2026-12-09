@@ -1,0 +1,69 @@
+name: Republicar placas corregidas - una vez
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'republish/2026-12-09.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: cinemate-instagram-state
+  cancel-in-progress: false
+jobs:
+  repost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Preparar placas corregidas
+        run: |
+          git config user.name "CineMATE Automático"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m py_compile prepare.py publish.py republish.py
+          python republish.py prepare
+          git add public/republicaciones
+          if ! git diff --cached --quiet; then
+            git commit -m "Prepare corrected plates for authorized repost"
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages
+          path: public
+      - name: Confirmar disponibilidad del paquete
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 20); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name=="github-pages" and .expired==false)] | length') || count=0
+            if [ "$count" -gt 0 ]; then
+              sleep 5
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
+      - name: Republicar sin borrar publicaciones anteriores
+        run: python republish.py publish
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: '17841464292449984'
+          IG_GRAPH_HOST: graph.facebook.com
+          IG_GRAPH_VERSION: v27.0
+          PUBLIC_BASE_URL: https://profesorozunamartin-hue.github.io/cinemate-instagram
