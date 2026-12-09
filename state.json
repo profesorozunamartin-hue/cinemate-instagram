@@ -774,13 +774,15 @@
       "genre": "Anime, Aventuras",
       "publisher": "Yu-Gi-Oh! Español Oficial",
       "image": "https://i.ytimg.com/vi/lsrfVmIatTk/hqdefault.jpg",
-      "status": "publishing",
+      "status": "published",
       "available": true,
       "prepared_at": "2026-12-09T17:04:26.017533-03:00",
       "caption": "Yu-Gi-Oh! GX (2004)\n\nPodés verlo en CineMATE.",
       "attempted_at": "2026-12-09T19:51:12.317131-03:00",
       "slot": "launch",
-      "container_id": "17943446253143082"
+      "container_id": "17943446253143082",
+      "media_id": "18106285430182576",
+      "published_at": "2026-12-09T19:51:24.655469-03:00"
     },
     "infantil-8102809fa3bc047f54a6": {
       "id": "infantil-8102809fa3bc047f54a6",
