@@ -114,6 +114,7 @@
   "peliculas-2ca1c9bb905ddca47af3": {
     "status": "attempting",
     "original_media_id": "18483025489112053",
-    "started_at": "2026-12-09T20:29:52.036091-03:00"
+    "started_at": "2026-12-09T20:29:52.036091-03:00",
+    "container_id": "17943459486143082"
   }
 }
