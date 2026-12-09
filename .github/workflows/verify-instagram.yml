@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - uses: actions/checkout@v4
       - name: Verificar cuenta sin publicar
         env:
           TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -53,4 +54,32 @@ jobs:
           print('Permiso instagram_manage_contents:', 'CONCEDIDO' if 'instagram_manage_contents' in granted else 'NO CONFIRMADO')
           count=read(account+'?fields=media_count').get('media_count')
           print('Cantidad de publicaciones en Instagram:',count)
+          from pathlib import Path
+          from urllib.parse import urlencode
+          state=json.loads(Path('state.json').read_text())
+          items=list(state['items'].values())
+          by_id={str(x.get('media_id')):x for x in items if x.get('media_id')}
+          by_caption={}
+          for x in items:
+              if x.get('caption'):
+                  by_caption.setdefault(x['caption'],[]).append(x)
+          media=[]
+          params={'fields':'id,caption,media_type','limit':100}
+          while True:
+              page=read(account+'/media?'+urlencode(params))
+              if 'data' not in page: break
+              media.extend(page['data'])
+              if not page.get('paging',{}).get('next'):break
+              after=page['paging'].get('cursors',{}).get('after')
+              if not after or after==params.get('after'):break
+              params['after']=after
+          matched=[]
+          for m in media:
+              x=by_id.get(m['id'])
+              if not x:
+                  choices=by_caption.get(m.get('caption',''),[])
+                  if len(choices)==1:x=choices[0]
+              if x and m.get('media_type')=='IMAGE' and Path('public/placas',x['id']+'.jpg').is_file():
+                  matched.append(x['id'])
+          print('Inventario: publicaciones leídas=%d; asociadas a placa=%d; placas únicas=%d; no asociadas=%d' % (len(media),len(matched),len(set(matched)),len(media)-len(matched)))
           PY
