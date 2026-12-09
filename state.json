@@ -656,10 +656,12 @@
       "genre": "Streaming",
       "publisher": "Argentina",
       "image": "https://yt3.googleusercontent.com/sSxwLgkOZdL88sctVl9Eg9CdCa4NrUDLOFI8wuS_irzBEwQMUFf_3YfU18wA02TCAICIjEP8=s900-c-k-c0x00ffffff-no-rj",
-      "status": "pending",
+      "status": "publishing",
       "available": true,
       "prepared_at": "2026-12-09T17:04:13.410456-03:00",
-      "caption": "Urbana Play\n\nPodés verlo en CineMATE."
+      "caption": "Urbana Play\n\nPodés verlo en CineMATE.",
+      "attempted_at": "2026-12-09T19:54:36.371279-03:00",
+      "slot": "launch"
     },
     "documentales-f99924dc20842d2c7f72": {
       "id": "documentales-f99924dc20842d2c7f72",
