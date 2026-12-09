@@ -74,6 +74,7 @@
   "peliculas-9f0bd657ea4661da34ae": {
     "status": "attempting",
     "original_media_id": "18152876542571364",
-    "started_at": "2026-12-09T20:27:00.225206-03:00"
+    "started_at": "2026-12-09T20:27:00.225206-03:00",
+    "container_id": "17943457272143082"
   }
 }
