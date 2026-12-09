@@ -686,7 +686,8 @@
       "prepared_at": "2026-12-09T17:04:21.341290-03:00",
       "caption": "Tierra del Fuego\n\nPodés verlo en CineMATE.",
       "attempted_at": "2026-12-09T18:33:19.614701-03:00",
-      "slot": "launch"
+      "slot": "launch",
+      "container_id": "17943431382143082"
     },
     "infantil-b53ee1bb662aff799e36": {
       "id": "infantil-b53ee1bb662aff799e36",
