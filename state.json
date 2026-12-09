@@ -206,13 +206,15 @@
       "genre": "Cine negro, Policial, Misterio",
       "publisher": "",
       "image": "https://image.tmdb.org/t/p/w780/y2SzUgX1P7FX7ds6pRhBEdrokhm.jpg",
-      "status": "publishing",
+      "status": "published",
       "available": true,
       "prepared_at": "2026-12-09T17:03:32.275216-03:00",
       "caption": "El sueño eterno (1946)\n\nDirección: Howard Hawks\n\nCon {'id': 4110, 'name': 'Humphrey Bogart', 'photo': 'https://image.tmdb.org/t/p/w185/4pk2VbOb2td7iBZyir6Ji46HH4N.jpg'}, {'id': 7570, 'name': 'Lauren Bacall', 'photo': 'https://image.tmdb.org/t/p/w185/iCOzbSzCSUC6D9EcyXtVb2FRNu0.jpg'}, {'id': 2673, 'name': 'John Ridgely', 'photo': 'https://image.tmdb.org/t/p/w185/gsngEYbN6cn90gZPPeBe7mnUr60.jpg'}, {'id': 13975, 'name': 'Martha Vickers', 'photo': 'https://image.tmdb.org/t/p/w185/iOewhKhAwTKZZvan1KiRSshHM5J.jpg'}, {'id': 13979, 'name': 'Louis Jean Heydt', 'photo': 'https://image.tmdb.org/t/p/w185/6FPH4YZILpyarstBBIWcA4wpArJ.jpg'}, {'id': 13976, 'name': 'Charles Waldron', 'photo': ''}, {'id': 22093, 'name': 'Regis Toomey', 'photo': 'https://image.tmdb.org/t/p/w185/fBaA8glCL6YOMX8O58a3s3yJy4P.jpg'}, {'id': 130377, 'name': 'Sonia Darrin', 'photo': 'https://image.tmdb.org/t/p/w185/xM0JeD6k63HBYdV8ARMXYpODwDj.jpg'}, {'id': 3339, 'name': 'Elisha Cook Jr.', 'photo': 'https://image.tmdb.org/t/p/w185/lM7n3Feg9t2mkcMUmdJ5fCi54wJ.jpg'}, {'id': 88649, 'name': 'Bob Steele', 'photo': 'https://image.tmdb.org/t/p/w185/jOaQFxwyNWRNEEdRoiiRaOVrOpK.jpg'}, {'id': 10487, 'name': 'Dorothy Malone', 'photo': 'https://image.tmdb.org/t/p/w185/nVFJ57R5XZxrxjn0pyfYkKjFeNm.jpg'}, {'id': 13978, 'name': 'Peggy Knudsen', 'photo': 'https://image.tmdb.org/t/p/w185/hbzIKpI24AbYdha86U8qly8n2bZ.jpg'}, {'id': 13977, 'name': 'Charles D. Brown', 'photo': 'https://image.tmdb.org/t/p/w185/pVz5PY3Op9wGxq59zxum6KHTK4R.jpg'}, {'id': 110204, 'name': 'Trevor Bardette', 'photo': 'https://image.tmdb.org/t/p/w185/2UMCLFs7YmM5031cKZvA3C4q7zw.jpg'}, {'id': 1731307, 'name': 'Joy Barlow', 'photo': ''}, {'id': 945918, 'name': 'Max Barwyn', 'photo': 'https://image.tmdb.org/t/p/w185/abLngRpcFK3S3zJmt6sgZCqIvEP.jpg'}, {'id': 1283967, 'name': 'Deannie Best', 'photo': 'https://image.tmdb.org/t/p/w185/jv1OziF4xHD77dK8dnb38HIo0MW.jpg'}, {'id': 106031, 'name': 'Tanis Chandler', 'photo': 'https://image.tmdb.org/t/p/w185/fbwoufS4LHy7j5CyIJIyayCalQy.jpg'}, {'id': 120217, 'name': 'Jack Chefe', 'photo': 'https://image.tmdb.org/t/p/w18",
       "attempted_at": "2026-12-09T19:56:17.686981-03:00",
       "slot": "launch",
-      "container_id": "17943448704143082"
+      "container_id": "17943448704143082",
+      "media_id": "18018074426985876",
+      "published_at": "2026-12-09T19:56:29.440691-03:00"
     },
     "peliculas-93b097271ee0e127f82a": {
       "id": "peliculas-93b097271ee0e127f82a",
