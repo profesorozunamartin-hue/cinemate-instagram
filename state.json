@@ -203,10 +203,12 @@
       "genre": "Drama",
       "publisher": "",
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/CasablancaPoster-Gold.jpg/500px-CasablancaPoster-Gold.jpg?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "status": "pending",
+      "status": "publishing",
       "available": true,
       "prepared_at": "2026-12-09T17:03:35.520928-03:00",
-      "caption": "Casablanca (1942)\n\nDirección: Michael Curtiz\n\nPodés verlo en CineMATE."
+      "caption": "Casablanca (1942)\n\nDirección: Michael Curtiz\n\nPodés verlo en CineMATE.",
+      "attempted_at": "2026-12-09T18:29:48.497832-03:00",
+      "slot": "launch"
     },
     "peliculas-3da5bef6d4fde2eeb40c": {
       "id": "peliculas-3da5bef6d4fde2eeb40c",
