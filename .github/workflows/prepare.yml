@@ -1,6 +1,11 @@
 name: Preparar catálogo y placas
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'prepare.py'
+      - '.github/workflows/prepare.yml'
   schedule:
     - cron: '23 11 * * *'
 permissions:
@@ -20,6 +25,14 @@ jobs:
       - run: pip install -r requirements.txt
       - run: |
           python -m py_compile prepare.py publish.py
+          python - <<'PY'
+          from prepare import cast_names, unsafe_item
+          actors = [{'id': 1, 'name': 'Fred MacMurray', 'photo': 'https://image.tmdb.org/x.jpg'}, {'id': 2, 'name': 'Barbara Stanwyck'}]
+          assert cast_names(actors) == 'Fred MacMurray, Barbara Stanwyck'
+          assert cast_names(', '.join(map(str, actors))) == 'Fred MacMurray, Barbara Stanwyck'
+          assert unsafe_item({'cast': str(actors), 'caption': ''})
+          assert not unsafe_item({'cast': cast_names(actors), 'caption': 'Reparto: ' + cast_names(actors)})
+          PY
           python prepare.py
       - run: |
           git config user.name "CineMATE Automático"
