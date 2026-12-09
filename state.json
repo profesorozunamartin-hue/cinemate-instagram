@@ -750,10 +750,12 @@
       "genre": "Historia para chicos",
       "publisher": "Mundo Zamba",
       "image": "https://i.ytimg.com/vi/MUmuBqkbGq8/hqdefault.jpg",
-      "status": "pending",
+      "status": "publishing",
       "available": true,
       "prepared_at": "2026-12-09T17:04:27.643162-03:00",
-      "caption": "La asombrosa odisea histórica de Zamba\n\nPodés verlo en CineMATE."
+      "caption": "La asombrosa odisea histórica de Zamba\n\nPodés verlo en CineMATE.",
+      "attempted_at": "2026-12-09T18:33:54.377317-03:00",
+      "slot": "launch"
     },
     "infantil-efedac418b7737ec200f": {
       "id": "infantil-efedac418b7737ec200f",
