@@ -695,10 +695,12 @@
       "genre": "Historia",
       "publisher": "Canal Encuentro",
       "image": "https://i.ytimg.com/vi/XnDy9gdQBzg/hqdefault.jpg",
-      "status": "pending",
+      "status": "publishing",
       "available": true,
       "prepared_at": "2026-12-09T17:04:19.733301-03:00",
-      "caption": "2001. Acontecimiento argentino\n\nPodés verlo en CineMATE."
+      "caption": "2001. Acontecimiento argentino\n\nPodés verlo en CineMATE.",
+      "attempted_at": "2026-12-09T19:50:03.127032-03:00",
+      "slot": "launch"
     },
     "documentales-669159706dde1861b28d": {
       "id": "documentales-669159706dde1861b28d",
