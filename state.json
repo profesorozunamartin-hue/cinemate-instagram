@@ -714,10 +714,12 @@
       "genre": "Naturaleza y ambiente",
       "publisher": "DW Documental",
       "image": "https://i.ytimg.com/vi/b3QZxCMEozo/hqdefault.jpg",
-      "status": "pending",
+      "status": "publishing",
       "available": true,
       "prepared_at": "2026-12-09T17:04:18.095330-03:00",
-      "caption": "Medusas: ¿Las nuevas dueñas de los mares?\n\nPodés verlo en CineMATE."
+      "caption": "Medusas: ¿Las nuevas dueñas de los mares?\n\nPodés verlo en CineMATE.",
+      "attempted_at": "2026-12-09T19:55:43.817187-03:00",
+      "slot": "launch"
     },
     "documentales-bf7db92483c3c2cb9ba7": {
       "id": "documentales-bf7db92483c3c2cb9ba7",
