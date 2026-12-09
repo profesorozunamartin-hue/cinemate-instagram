@@ -1,4 +1,5 @@
 import os
+import json
 import re
 import subprocess
 import time
@@ -104,11 +105,15 @@ def launch():
     st=load()
     if any(x['status']=='publishing' for x in st['items'].values()):
         raise RuntimeError('Hay una publicación sin conciliar')
-    if any(i not in st['items'] for i in LAUNCH_IDS):
+    manifest=json.loads((ROOT/'launch'/'2026-12-09.json').read_text())
+    batch_ids=manifest.get('ids',LAUNCH_IDS)
+    if (manifest.get('requested') is not True or manifest.get('account')!='cinemate.ig' or manifest.get('mode')!='one-time' or manifest.get('count')!=len(batch_ids) or len(set(batch_ids))!=len(batch_ids) or not 1<=len(batch_ids)<=20):
+        raise RuntimeError('Manifiesto de publicación inválido')
+    if any(i not in st['items'] for i in batch_ids):
         raise RuntimeError('Faltan placas del lanzamiento')
     live,errors=catalog()
     live_ids={x['id'] for x in live}
-    items=[st['items'][i] for i in LAUNCH_IDS]
+    items=[st['items'][i] for i in batch_ids]
     history={key(x) for x in st['items'].values() if x['status']=='published'}
     todo=[x for x in items if x['status']=='pending' and key(x) not in history]
     if any(x['id'] not in live_ids for x in todo):
