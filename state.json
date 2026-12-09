@@ -661,7 +661,8 @@
       "prepared_at": "2026-12-09T17:04:13.410456-03:00",
       "caption": "Urbana Play\n\nPodés verlo en CineMATE.",
       "attempted_at": "2026-12-09T19:54:36.371279-03:00",
-      "slot": "launch"
+      "slot": "launch",
+      "container_id": "17943447918143082"
     },
     "documentales-f99924dc20842d2c7f72": {
       "id": "documentales-f99924dc20842d2c7f72",
