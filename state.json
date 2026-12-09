@@ -527,10 +527,12 @@
       "genre": "Streaming",
       "publisher": "Argentina",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Luzu_Tv%21_2025.png?width=160",
-      "status": "pending",
+      "status": "publishing",
       "available": true,
       "prepared_at": "2026-12-09T17:04:07.018817-03:00",
-      "caption": "Luzu TV\n\nPodés verlo en CineMATE."
+      "caption": "Luzu TV\n\nPodés verlo en CineMATE.",
+      "attempted_at": "2026-12-09T18:32:11.791986-03:00",
+      "slot": "launch"
     },
     "tv-bf0d0cbd44b734dfd9c3": {
       "id": "tv-bf0d0cbd44b734dfd9c3",
