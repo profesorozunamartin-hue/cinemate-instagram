@@ -1,7 +1,29 @@
 {
   "requested": true,
-  "count": 10,
+  "count": 20,
   "account": "cinemate.ig",
   "mode": "one-time",
-  "scheduled_publication": false
+  "scheduled_publication": false,
+  "ids": [
+    "peliculas-dc8a968f6a411fe31e6a",
+    "series-017634876ac29a30c65f",
+    "peliculas-7fb2f57b266f229068bd",
+    "tv-b2608d57488c00156d82",
+    "peliculas-30b5c4dffd1ec8b1f669",
+    "documentales-bf7db92483c3c2cb9ba7",
+    "peliculas-3da5bef6d4fde2eeb40c",
+    "infantil-e214640dbbcb43bbfcd1",
+    "peliculas-afeec7cf861c8e7b6034",
+    "musica-c0160029d2b01b1a20d8",
+    "peliculas-8d9ac6e2b959b7dca36f",
+    "series-765e65926e6aec8356a8",
+    "peliculas-a55c7f904c8686fcfcf3",
+    "tv-fe5470dd130a692cd5c0",
+    "peliculas-3609acf1025d9e20b3c1",
+    "documentales-0d295073b2464545d50a",
+    "peliculas-b79629fcdb20089e58c9",
+    "infantil-bb49f4faeb6e6c7ebd5a",
+    "peliculas-2ca1c9bb905ddca47af3",
+    "series-36867eb9654072f24d50"
+  ]
 }
