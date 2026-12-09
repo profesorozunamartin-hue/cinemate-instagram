@@ -8,9 +8,11 @@
     "published_at": "2026-12-09T20:22:04.220045-03:00"
   },
   "peliculas-7fb2f57b266f229068bd": {
-    "status": "attempting",
+    "status": "published",
     "original_media_id": "18102873137452617",
     "started_at": "2026-12-09T20:22:25.503663-03:00",
-    "container_id": "17943454203143082"
+    "container_id": "17943454203143082",
+    "media_id": "18111205331200891",
+    "published_at": "2026-12-09T20:22:38.292049-03:00"
   }
 }
