@@ -1,0 +1,52 @@
+{
+  "enabled": false,
+  "site": "https://cinemateca.pages.dev",
+  "daily_limit": 3,
+  "initial": {
+    "peliculas": 20,
+    "series": 8,
+    "tv": 8,
+    "documentales": 5,
+    "infantil": 5,
+    "musica": 4
+  },
+  "rotation": [
+    [
+      "peliculas",
+      "series",
+      "tv"
+    ],
+    [
+      "documentales",
+      "musica",
+      "peliculas"
+    ],
+    [
+      "infantil",
+      "peliculas",
+      "series"
+    ],
+    [
+      "tv",
+      "documentales",
+      "peliculas"
+    ],
+    [
+      "peliculas",
+      "musica",
+      "series"
+    ],
+    [
+      "infantil",
+      "tv",
+      "peliculas"
+    ],
+    [
+      "documentales",
+      "series",
+      "peliculas"
+    ]
+  ],
+  "approved_ids": [],
+  "approved_all": false
+}
