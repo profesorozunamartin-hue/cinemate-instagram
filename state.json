@@ -681,10 +681,12 @@
       "genre": "Naturaleza y ambiente",
       "publisher": "Canal Encuentro",
       "image": "https://i.ytimg.com/vi/4qu4kmGDdvw/hqdefault.jpg",
-      "status": "pending",
+      "status": "publishing",
       "available": true,
       "prepared_at": "2026-12-09T17:04:21.341290-03:00",
-      "caption": "Tierra del Fuego\n\nPodés verlo en CineMATE."
+      "caption": "Tierra del Fuego\n\nPodés verlo en CineMATE.",
+      "attempted_at": "2026-12-09T18:33:19.614701-03:00",
+      "slot": "launch"
     },
     "infantil-b53ee1bb662aff799e36": {
       "id": "infantil-b53ee1bb662aff799e36",
