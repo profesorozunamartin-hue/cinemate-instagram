@@ -1,0 +1,42 @@
+name: Verificar conexión Instagram
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-instagram.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verificar cuenta sin publicar
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT_ID: '17841464292449984'
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.error
+          token = os.environ.get('TOKEN', '')
+          if not token:
+              raise SystemExit('No se encontró IG_ACCESS_TOKEN.')
+          account = os.environ['ACCOUNT_ID']
+          url = 'https://graph.facebook.com/v27.0/' + account + '?fields=id,username'
+          req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + token})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  data = json.load(r)
+          except urllib.error.HTTPError as e:
+              try:
+                  error = json.load(e).get('error', {})
+              except Exception:
+                  error = {}
+              raise SystemExit('Meta rechazó la consulta. HTTP %s, código %s, subcódigo %s' % (e.code, error.get('code'), error.get('error_subcode')))
+          except Exception:
+              raise SystemExit('No fue posible consultar Meta.')
+          if str(data.get('username','')).lower() != 'cinemate.ig':
+              raise SystemExit('No se pudo confirmar la identidad de @cinemate.ig.')
+          print('Conexión confirmada: @cinemate.ig. No se publicó contenido.')
+          PY
