@@ -398,13 +398,15 @@
       "genre": "Telenovela · Drama",
       "publisher": "eltrece",
       "image": "https://i.ytimg.com/vi/7AwAbZKHZ5g/hqdefault.jpg",
-      "status": "publishing",
+      "status": "published",
       "available": true,
       "prepared_at": "2026-12-09T17:03:52.540375-03:00",
       "caption": "Valientes\n\nPodés verlo en CineMATE.",
       "attempted_at": "2026-12-09T19:47:48.823180-03:00",
       "slot": "launch",
-      "container_id": "17943445122143082"
+      "container_id": "17943445122143082",
+      "media_id": "17918970867509273",
+      "published_at": "2026-12-09T19:48:01.562673-03:00"
     },
     "series-765e65926e6aec8356a8": {
       "id": "series-765e65926e6aec8356a8",
