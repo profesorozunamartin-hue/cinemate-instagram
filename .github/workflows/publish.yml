@@ -1,0 +1,46 @@
+name: Publicar en Instagram
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: Turno (0 mañana, 1 tarde, 2 noche)
+        type: choice
+        options: ['0','1','2']
+        default: '0'
+  schedule:
+    - cron: '0 13 * * *'
+    - cron: '0 18 * * *'
+    - cron: '0 0 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: cinemate-instagram-state
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: |
+          git config user.name "CineMATE Automático"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          case "$CRON" in
+            '0 13 * * *') export SLOT=0 ;;
+            '0 18 * * *') export SLOT=1 ;;
+            '0 0 * * *') export SLOT=2 ;;
+            *) export SLOT="$MANUAL_SLOT" ;;
+          esac
+          python publish.py
+        env:
+          CRON: ${{ github.event.schedule }}
+          MANUAL_SLOT: ${{ inputs.slot }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST }}
+          IG_GRAPH_VERSION: ${{ vars.IG_GRAPH_VERSION }}
+          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
