@@ -1,5 +1,5 @@
 {
-  "enabled": false,
+  "enabled": true,
   "site": "https://cinemateca.pages.dev",
   "daily_limit": 15,
   "initial": {
@@ -47,7 +47,29 @@
       "peliculas"
     ]
   ],
-  "approved_ids": [],
+  "approved_ids": [
+    "peliculas-de9b4c0e5417598a581f",
+    "peliculas-effe588569530fe1693e",
+    "peliculas-ab06ccaded4928213aa7",
+    "peliculas-a2c31cb31b0b8f28cac8",
+    "peliculas-96c169387768228cc670",
+    "series-a10f1a32e6072365fd63",
+    "series-69519af953c3ca358ad0",
+    "series-c0ce91c23e47db587c4b",
+    "series-f63753dbe7ffa8b6941a",
+    "tv-01ee44cad1f0a8951cd5",
+    "tv-03fde396dbf865fcc37e",
+    "tv-9ff2a21bd250d5947d01",
+    "tv-bf0d0cbd44b734dfd9c3",
+    "tv-fdc94cca304ff508ca47",
+    "documentales-f99924dc20842d2c7f72",
+    "documentales-f8764bad19ba9328d6b8",
+    "infantil-b53ee1bb662aff799e36",
+    "infantil-efedac418b7737ec200f",
+    "musica-a09b108a4f1498eaac57",
+    "musica-52f692580735bcea9722"
+  ],
   "approved_all": false,
-  "batch_size": 5
+  "batch_size": 5,
+  "starts_at": "2026-12-09T21:00:00-03:00"
 }

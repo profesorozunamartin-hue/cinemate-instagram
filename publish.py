@@ -31,12 +31,16 @@ def graph(method,path,**params):
 
 def run():
     if not CFG['enabled']:print('Publicación pausada');return
-    st=load();items=list(st['items'].values());today=datetime.now(TZ).date().isoformat()
+    current=datetime.now(TZ)
+    start=datetime.fromisoformat(CFG['starts_at']) if CFG.get('starts_at') else None
+    if start and current<start:print('Activación aún no iniciada');return
+    st=load();items=list(st['items'].values());today=current.date().isoformat()
     if any(x['status']=='publishing' for x in items):raise RuntimeError('Hay una emisión pendiente de conciliación; no se publicará otra.')
-    attempts=[x for x in items if x.get('attempted_at','').startswith(today)]
+    attempts=[x for x in items if x.get('attempted_at','').startswith(today) and x.get('slot') in (0,1,2)]
     if len(attempts)>=CFG['daily_limit']:print('Límite diario alcanzado');return
     slot=int(os.environ.get('SLOT','0'))
     if slot not in (0,1,2):raise RuntimeError('Turno inválido')
+    if start and current.date()==start.date() and slot!=2:print('Primer día: solo turno nocturno');return
     remaining=min(CFG['batch_size']-sum(x.get('slot')==slot for x in attempts),CFG['daily_limit']-len(attempts))
     if remaining<=0:print('Turno completo');return
     live,errors=catalog()
