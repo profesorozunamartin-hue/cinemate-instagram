@@ -90,6 +90,7 @@
   "peliculas-3609acf1025d9e20b3c1": {
     "status": "attempting",
     "original_media_id": "18163205854526273",
-    "started_at": "2026-12-09T20:28:08.082902-03:00"
+    "started_at": "2026-12-09T20:28:08.082902-03:00",
+    "container_id": "17943457854143082"
   }
 }
