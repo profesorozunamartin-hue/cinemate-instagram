@@ -50,6 +50,7 @@
   "peliculas-fbabd540f3e2ba39061f": {
     "status": "attempting",
     "original_media_id": "18141307447733322",
-    "started_at": "2026-12-09T20:25:17.497512-03:00"
+    "started_at": "2026-12-09T20:25:17.497512-03:00",
+    "container_id": "17943455292143082"
   }
 }
