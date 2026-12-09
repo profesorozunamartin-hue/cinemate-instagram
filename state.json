@@ -254,13 +254,15 @@
       "genre": "Drama, Western",
       "publisher": "",
       "image": "https://image.tmdb.org/t/p/w780/tq0S0WUUwFxCOpX46yKa99tuL30.jpg",
-      "status": "publishing",
+      "status": "published",
       "available": true,
       "prepared_at": "2026-12-09T17:03:37.660158-03:00",
       "caption": "Pasión de los fuertes (1946)\n\nDirección: John Ford\n\nCon {'id': 4958, 'name': 'Henry Fonda', 'photo': 'https://image.tmdb.org/t/p/w185/6wXWsqSXF3wCsGcwVqiszy6RX9X.jpg'}, {'id': 30289, 'name': 'Linda Darnell', 'photo': 'https://image.tmdb.org/t/p/w185/x7AhKFIhDfBrzFGf4HIKoUCQH1y.jpg'}, {'id': 30290, 'name': 'Victor Mature', 'photo': 'https://image.tmdb.org/t/p/w185/trTvjfUNOFxYL0Se70ZJMYKUsqS.jpg'}, {'id': 30291, 'name': 'Cathy Downs', 'photo': 'https://image.tmdb.org/t/p/w185/lEFmQybP7dztMGjrxYBWH4GKbnR.jpg'}, {'id': 4302, 'name': 'Walter Brennan', 'photo': 'https://image.tmdb.org/t/p/w185/7hlZ3WbT4JQxeN3fLMongUXNHma.jpg'}, {'id': 14517, 'name': 'Tim Holt', 'photo': 'https://image.tmdb.org/t/p/w185/vXn0yWADpcT8ooCPVKXNh0WX1pn.jpg'}, {'id': 4303, 'name': 'Ward Bond', 'photo': 'https://image.tmdb.org/t/p/w185/6F8pPEwBHWDpX04R8LkARFejwtC.jpg'}, {'id': 8240, 'name': 'Alan Mowbray', 'photo': 'https://image.tmdb.org/t/p/w185/tKkLxKHzZLhu675x7ehZ3gq2DVC.jpg'}, {'id': 14502, 'name': 'John Ireland', 'photo': 'https://image.tmdb.org/t/p/w185/bvwphkKbqBzAYopNBTdzrbkPRmF.jpg'}, {'id': 19400, 'name': 'Roy Roberts', 'photo': 'https://image.tmdb.org/t/p/w185/960bdEPTe4A53Skop8J6cfhjuo3.jpg'}, {'id': 8515, 'name': 'Jane Darwell', 'photo': 'https://image.tmdb.org/t/p/w185/xWTsj5z2N94OOnimMmUYewQXOIi.jpg'}, {'id': 30292, 'name': 'Grant Withers', 'photo': 'https://image.tmdb.org/t/p/w185/w0DPphF4v9Ap1dFG8yfHluCy4PZ.jpg'}, {'id': 9091, 'name': 'J. Farrell MacDonald', 'photo': 'https://image.tmdb.org/t/p/w185/hSINvJ003UJAohrEgqBPkXzu1cM.jpg'}, {'id': 8519, 'name': 'Russell Simpson', 'photo': 'https://image.tmdb.org/t/p/w185/sZAJ7TS52RxyejiirXhhqmYxxwn.jpg'}, {'id': 55700, 'name': 'Robert Adler', 'photo': 'https://image.tmdb.org/t/p/w185/w9ppKkrjl2t65WeW0CPbQ1dDbjP.jpg'}, {'id': 1109652, 'name': 'C.E. Anderson', 'photo': 'https://image.tmdb.org/t/p/w185/nmE4eXcTRn6QKmh541HRfRjcXF0.jpg'}, {'id': 30144, 'name': 'Don Barclay', 'photo': 'https://image.tmdb.org/t/p/w185/jVKPE16JHrMa5H5VDyG4z05rK5M.jpg'}, {'id': 1095107, 'name': 'Hank Bell', 'photo': 'https://image.tmdb.org/t/p/w185/kJrAa6i3I",
       "attempted_at": "2026-12-09T19:50:36.951307-03:00",
       "slot": "launch",
-      "container_id": "17943446022143082"
+      "container_id": "17943446022143082",
+      "media_id": "18122945630133199",
+      "published_at": "2026-12-09T19:50:50.383182-03:00"
     },
     "peliculas-3609acf1025d9e20b3c1": {
       "id": "peliculas-3609acf1025d9e20b3c1",
