@@ -272,13 +272,15 @@
       "genre": "Drama, Suspenso, Western",
       "publisher": "",
       "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrgxT_vjBWPObGZwOyT9OgyRQG810wv_GIRiwweq22gQ&s=10",
-      "status": "publishing",
+      "status": "published",
       "available": true,
       "prepared_at": "2026-12-09T17:03:42.584795-03:00",
       "caption": "A la hora señalada (1952)\n\nDirección: Fred Zinnemann\n\nPodés verlo en CineMATE.",
       "attempted_at": "2026-12-09T18:30:24.624943-03:00",
       "slot": "launch",
-      "container_id": "17943430146143082"
+      "container_id": "17943430146143082",
+      "media_id": "18090700580317287",
+      "published_at": "2026-12-09T18:30:38.941262-03:00"
     },
     "peliculas-96c169387768228cc670": {
       "id": "peliculas-96c169387768228cc670",
