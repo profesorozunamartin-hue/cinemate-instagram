@@ -1,7 +1,7 @@
 {
   "enabled": false,
   "site": "https://cinemateca.pages.dev",
-  "daily_limit": 3,
+  "daily_limit": 15,
   "initial": {
     "peliculas": 20,
     "series": 8,
@@ -48,5 +48,6 @@
     ]
   ],
   "approved_ids": [],
-  "approved_all": false
+  "approved_all": false,
+  "batch_size": 5
 }

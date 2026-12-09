@@ -37,18 +37,24 @@ def run():
     if len(attempts)>=CFG['daily_limit']:print('Límite diario alcanzado');return
     slot=int(os.environ.get('SLOT','0'))
     if slot not in (0,1,2):raise RuntimeError('Turno inválido')
-    if any(x.get('slot')==slot for x in attempts):print('Turno ya utilizado');return
+    remaining=min(CFG['batch_size']-sum(x.get('slot')==slot for x in attempts),CFG['daily_limit']-len(attempts))
+    if remaining<=0:print('Turno completo');return
     live,errors=catalog()
     live_ids={x['id'] for x in live}
-    history={key(x) for x in items if x['status']=='published'}
-    candidates=[x for x in items if x['status']=='pending' and x['id'] in live_ids and key(x) not in history and (CFG['approved_all'] or x['id'] in CFG['approved_ids'])]
-    if not candidates:print('No hay placas aprobadas y disponibles');return
     cat=CFG['rotation'][datetime.now(TZ).weekday()][slot]
-    published=sorted([x for x in items if x['status']=='published'],key=lambda x:x.get('published_at',''),reverse=True)
-    recent={x.get('genre') for x in published[:3]}
-    candidates.sort(key=lambda x:(x['category']!=cat,x.get('genre') in recent,x.get('prepared_at',''),x['id']))
-    item=candidates[0]
-    publish_one(st,item,slot)
+    sent=0
+    for n in range(remaining):
+        history={key(x) for x in items if x['status']=='published'}
+        candidates=[x for x in items if x['status']=='pending' and x['id'] in live_ids and key(x) not in history and (CFG['approved_all'] or x['id'] in CFG['approved_ids'])]
+        if not candidates:print('No hay más placas aprobadas y disponibles');break
+        published=sorted([x for x in items if x['status']=='published'],key=lambda x:x.get('published_at',''),reverse=True)
+        recent={x.get('genre') for x in published[:3]}
+        candidates.sort(key=lambda x:(x['category']!=cat,x.get('genre') in recent,x.get('prepared_at',''),x['id']))
+        if sent:time.sleep(20)
+        publish_one(st,candidates[0],slot)
+        sent+=1
+    print(f'Turno {slot}: {sent} publicaciones confirmadas.')
+
 
 
 def publish_one(st,item,slot):
