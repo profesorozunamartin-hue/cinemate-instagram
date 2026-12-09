@@ -517,13 +517,15 @@
       "genre": "Miniserie · Drama",
       "publisher": "Telefe",
       "image": "https://i.ytimg.com/vi/5ARcSLy26NE/hqdefault.jpg",
-      "status": "publishing",
+      "status": "published",
       "available": true,
       "prepared_at": "2026-12-09T17:03:58.862955-03:00",
       "caption": "Disputas\n\nPodés verlo en CineMATE.",
       "attempted_at": "2026-12-09T19:58:00.251114-03:00",
       "slot": "launch",
-      "container_id": "17943449826143082"
+      "container_id": "17943449826143082",
+      "media_id": "18478193728188027",
+      "published_at": "2026-12-09T19:58:13.190589-03:00"
     },
     "series-f63753dbe7ffa8b6941a": {
       "id": "series-f63753dbe7ffa8b6941a",
