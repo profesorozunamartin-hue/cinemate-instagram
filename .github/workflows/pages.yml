@@ -1,25 +1,59 @@
 name: Publicar páginas web de CineMATE
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
   group: cinemate-pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Comprobar páginas legales
+        run: |
+          test -s public/privacidad.html
+          test -s public/condiciones.html
+          test -s public/eliminacion-datos.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: public
+      - name: Confirmar disponibilidad del paquete
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 20); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name=="github-pages" and .expired==false)] | length') || count=0
+            if [ "$count" -gt 0 ]; then
+              echo "Paquete disponible."
+              sleep 5
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "No se encontró el paquete de esta ejecución."
+          exit 1
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
