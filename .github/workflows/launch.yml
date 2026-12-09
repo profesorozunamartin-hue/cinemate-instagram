@@ -1,5 +1,9 @@
 name: Lanzamiento inicial - 10 publicaciones
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'launch/2026-12-09.json'
   workflow_dispatch:
     inputs:
       confirm:
@@ -28,7 +32,7 @@ jobs:
           python -m py_compile prepare.py publish.py
           python publish.py
         env:
-          LAUNCH_CONFIRM: ${{ inputs.confirm }}
+          LAUNCH_CONFIRM: ${{ github.event_name == 'push' && 'PUBLICAR' || inputs.confirm }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: '17841464292449984'
           IG_GRAPH_HOST: graph.facebook.com
