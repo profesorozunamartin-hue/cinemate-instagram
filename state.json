@@ -27,10 +27,12 @@
       "genre": "Cine Negro",
       "publisher": "",
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Sunset_Boulevard_%281950_poster%29.jpg/500px-Sunset_Boulevard_%281950_poster%29.jpg?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "status": "pending",
+      "status": "publishing",
       "available": true,
       "prepared_at": "2026-12-09T17:03:15.223252-03:00",
-      "caption": "El ocaso de una vida (1950)\n\nDirección: Billy Wilder\n\nPodés verlo en CineMATE."
+      "caption": "El ocaso de una vida (1950)\n\nDirección: Billy Wilder\n\nPodés verlo en CineMATE.",
+      "attempted_at": "2026-12-09T19:48:23.294427-03:00",
+      "slot": "launch"
     },
     "peliculas-dc8a968f6a411fe31e6a": {
       "id": "peliculas-dc8a968f6a411fe31e6a",
