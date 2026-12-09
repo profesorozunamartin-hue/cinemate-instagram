@@ -1,6 +1,10 @@
 name: Publicar páginas web de CineMATE
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Preparar catálogo y placas']
+    types: [completed]
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -15,6 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
