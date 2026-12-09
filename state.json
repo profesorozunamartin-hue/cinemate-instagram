@@ -824,10 +824,12 @@
       "genre": "Conciertos y recitales",
       "publisher": "Indio Solari",
       "image": "https://i.ytimg.com/vi/JMzihl_sStA/hqdefault.jpg",
-      "status": "pending",
+      "status": "publishing",
       "available": true,
       "prepared_at": "2026-12-09T17:04:33.954082-03:00",
-      "caption": "Indio Solari en concierto: La Plata (2008)\n\nPodés escucharlo en CineMATE."
+      "caption": "Indio Solari en concierto: La Plata (2008)\n\nPodés escucharlo en CineMATE.",
+      "attempted_at": "2026-12-09T18:35:02.358623-03:00",
+      "slot": "launch"
     },
     "musica-52f692580735bcea9722": {
       "id": "musica-52f692580735bcea9722",
