@@ -66,6 +66,7 @@
   "peliculas-93b097271ee0e127f82a": {
     "status": "attempting",
     "original_media_id": "18135324437486750",
-    "started_at": "2026-12-09T20:26:25.694162-03:00"
+    "started_at": "2026-12-09T20:26:25.694162-03:00",
+    "container_id": "17943456582143082"
   }
 }
