@@ -1,0 +1,31 @@
+name: Preparar catálogo y placas
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 11 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: cinemate-instagram-state
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: |
+          python -m py_compile prepare.py publish.py
+          python prepare.py
+      - run: |
+          git config user.name "CineMATE Automático"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json public
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar cola de placas CineMATE"
+            git push origin HEAD:main
+          fi
