@@ -88,9 +88,11 @@
     "published_at": "2026-12-09T20:27:46.769074-03:00"
   },
   "peliculas-3609acf1025d9e20b3c1": {
-    "status": "attempting",
+    "status": "published",
     "original_media_id": "18163205854526273",
     "started_at": "2026-12-09T20:28:08.082902-03:00",
-    "container_id": "17943457854143082"
+    "container_id": "17943457854143082",
+    "media_id": "17905319145386172",
+    "published_at": "2026-12-09T20:28:20.473512-03:00"
   }
 }
