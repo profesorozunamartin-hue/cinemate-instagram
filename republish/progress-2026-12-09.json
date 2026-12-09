@@ -144,9 +144,11 @@
     "published_at": "2026-12-09T20:31:43.116961-03:00"
   },
   "series-36867eb9654072f24d50": {
-    "status": "attempting",
+    "status": "published",
     "original_media_id": "18478193728188027",
     "started_at": "2026-12-09T20:32:04.367869-03:00",
-    "container_id": "17943460497143082"
+    "container_id": "17943460497143082",
+    "media_id": "18380501629245915",
+    "published_at": "2026-12-09T20:32:15.337210-03:00"
   }
 }
