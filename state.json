@@ -444,10 +444,12 @@
       "genre": "Comedia · Drama",
       "publisher": "Televisión Pública",
       "image": "https://i.ytimg.com/vi/8FfEcDkfPuQ/hqdefault.jpg",
-      "status": "pending",
+      "status": "publishing",
       "available": true,
       "prepared_at": "2026-12-09T17:03:54.111001-03:00",
-      "caption": "En viaje\n\nPodés verlo en CineMATE."
+      "caption": "En viaje\n\nPodés verlo en CineMATE.",
+      "attempted_at": "2026-12-09T19:53:30.081758-03:00",
+      "slot": "launch"
     },
     "series-69519af953c3ca358ad0": {
       "id": "series-69519af953c3ca358ad0",
