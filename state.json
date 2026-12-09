@@ -853,10 +853,12 @@
       "genre": "Sesiones y entrevistas",
       "publisher": "Televisión Pública",
       "image": "https://i.ytimg.com/vi/PWtXEei-8Yo/hqdefault.jpg",
-      "status": "pending",
+      "status": "publishing",
       "available": true,
       "prepared_at": "2026-12-09T17:04:32.410390-03:00",
-      "caption": "Anfitrión, Lito Vitale\n\nPodés escucharlo en CineMATE."
+      "caption": "Anfitrión, Lito Vitale\n\nPodés escucharlo en CineMATE.",
+      "attempted_at": "2026-12-09T19:52:19.832613-03:00",
+      "slot": "launch"
     },
     "musica-b42a1fc5cbcb657d25d9": {
       "id": "musica-b42a1fc5cbcb657d25d9",
