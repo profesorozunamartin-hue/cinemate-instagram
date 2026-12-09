@@ -610,7 +610,8 @@
       "prepared_at": "2026-12-09T17:04:11.848668-03:00",
       "caption": "DW Español\n\nPodés verlo en CineMATE.",
       "attempted_at": "2026-12-09T19:48:56.001486-03:00",
-      "slot": "launch"
+      "slot": "launch",
+      "container_id": "17943445257143082"
     },
     "tv-fe5470dd130a692cd5c0": {
       "id": "tv-fe5470dd130a692cd5c0",
