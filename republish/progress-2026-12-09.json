@@ -58,6 +58,7 @@
   "peliculas-b79629fcdb20089e58c9": {
     "status": "attempting",
     "original_media_id": "18018074426985876",
-    "started_at": "2026-12-09T20:25:52.715049-03:00"
+    "started_at": "2026-12-09T20:25:52.715049-03:00",
+    "container_id": "17943456270143082"
   }
 }
