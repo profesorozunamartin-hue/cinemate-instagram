@@ -341,10 +341,12 @@
       "genre": "Comedia costumbrista",
       "publisher": "eltrece",
       "image": "https://i.ytimg.com/vi/43Ii6fhWvQo/hqdefault.jpg",
-      "status": "pending",
+      "status": "publishing",
       "available": true,
       "prepared_at": "2026-12-09T17:03:49.441863-03:00",
-      "caption": "Gasoleros\n\nPodés verlo en CineMATE."
+      "caption": "Gasoleros\n\nPodés verlo en CineMATE.",
+      "attempted_at": "2026-12-09T18:31:00.291373-03:00",
+      "slot": "launch"
     },
     "series-a10f1a32e6072365fd63": {
       "id": "series-a10f1a32e6072365fd63",
