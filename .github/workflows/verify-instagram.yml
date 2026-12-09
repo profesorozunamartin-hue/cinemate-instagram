@@ -39,4 +39,18 @@ jobs:
           if str(data.get('username','')).lower() != 'cinemate.ig':
               raise SystemExit('No se pudo confirmar la identidad de @cinemate.ig.')
           print('Conexión confirmada: @cinemate.ig. No se publicó contenido.')
+          def read(path):
+              req = urllib.request.Request('https://graph.facebook.com/v27.0/' + path, headers={'Authorization': 'Bearer ' + token})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      return json.load(resp)
+              except urllib.error.HTTPError as exc:
+                  err=json.load(exc).get('error',{})
+                  print('Consulta no disponible: HTTP %s, código %s, subcódigo %s' % (exc.code,err.get('code'),err.get('error_subcode')))
+                  return {}
+          perms=read('me/permissions?limit=100').get('data',[])
+          granted={p['permission'] for p in perms if p.get('status')=='granted'}
+          print('Permiso instagram_manage_contents:', 'CONCEDIDO' if 'instagram_manage_contents' in granted else 'NO CONFIRMADO')
+          count=read(account+'?fields=media_count').get('media_count')
+          print('Cantidad de publicaciones en Instagram:',count)
           PY
