@@ -79,7 +79,8 @@
       "prepared_at": "2026-12-09T17:03:18.515994-03:00",
       "caption": "¿Ya la viste? Contanos qué te pareció. Y, si todavía no la viste, ¿cuándo la pensás ver?",
       "attempted_at": "2026-12-10T10:03:36.993308-03:00",
-      "slot": 2
+      "slot": 2,
+      "container_id": "17943606030143082"
     },
     "peliculas-30b5c4dffd1ec8b1f669": {
       "id": "peliculas-30b5c4dffd1ec8b1f669",
