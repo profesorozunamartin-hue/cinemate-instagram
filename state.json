@@ -74,10 +74,12 @@
       "genre": "Cine negro, Suspenso, Policial",
       "publisher": "",
       "image": "https://image.tmdb.org/t/p/w780/1NL92xMCQRK254IVSPkpsG0ErZG.jpg",
-      "status": "pending",
+      "status": "publishing",
       "available": true,
       "prepared_at": "2026-12-09T17:03:18.515994-03:00",
-      "caption": "Casta de malditos (1956)\n\nDirección: Stanley Kubrick\n\nReparto: Sterling Hayden, Coleen Gray, Vince Edwards, Jay C. Flippen, Ted de Corsia\n\nPodés verlo en CineMATE."
+      "caption": "¿Ya la viste? Contanos qué te pareció. Y, si todavía no la viste, ¿cuándo la pensás ver?",
+      "attempted_at": "2026-12-10T10:03:36.993308-03:00",
+      "slot": 2
     },
     "peliculas-30b5c4dffd1ec8b1f669": {
       "id": "peliculas-30b5c4dffd1ec8b1f669",
