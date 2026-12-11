@@ -1432,11 +1432,24 @@
       "available": true,
       "prepared_at": "2026-12-09T20:10:52.516312-03:00",
       "caption": "Grandes conciertos\n\nPodés escucharlo en CineMATE."
+    },
+    "peliculas-bf933d7839959315e7ee": {
+      "id": "peliculas-bf933d7839959315e7ee",
+      "source_id": "editorial-fff-western-htTI2E6CwYE",
+      "category": "peliculas",
+      "title": "La mina del oro perdido",
+      "year": "1934",
+      "director": "Robert N. Bradbury",
+      "cast": "John Wayne",
+      "genre": "Western, Cine clásico",
+      "publisher": "",
+      "image": "https://i.ytimg.com/vi/htTI2E6CwYE/hqdefault.jpg",
+      "status": "pending",
+      "available": true,
+      "prepared_at": "2026-12-11T01:32:45.822394-03:00",
+      "caption": "La mina del oro perdido (1934)\n\nDirección: Robert N. Bradbury\n\nReparto: John Wayne\n\nPodés verlo en CineMATE."
     }
   },
-  "errors": [
-    "Crónica TV: ValueError",
-    "Argentina 12: ValueError"
-  ],
-  "last_sync": "2026-12-09T20:09:55.528599-03:00"
+  "errors": [],
+  "last_sync": "2026-12-11T01:32:44.483230-03:00"
 }
